@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎩 The Gentleman's Academy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Cinzel:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #f5f5dc;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            overflow: hidden;
+            border: 3px solid #d4af37;
+        }
+        
+        .ornament-top {
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                #d4af37 0px,
+                #d4af37 20px,
+                #8b1538 20px,
+                #8b1538 40px
+            );
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+            color: #d4af37;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+            position: relative;
+        }
+        
+        header::before,
+        header::after {
+            content: '◆';
+            position: absolute;
+            top: 20px;
+            font-size: 2em;
+            color: #d4af37;
+        }
+        
+        header::before {
+            left: 30px;
+        }
+        
+        header::after {
+            right: 30px;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1em;
+            color: #f5f5dc;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .est-date {
+            font-size: 0.9em;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+        
+        .profile-section {
+            background: linear-gradient(135deg, #8b1538 0%, #a02040 100%);
+            color: white;
+            padding: 25px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .rank-badge {
+            background: #d4af37;
+            color: #1a2332;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .etiquette-score {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #1a2332;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #d4af37, #8b1538);
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-color: #d4af37;
+        }
+        
+        .module-card.completed {
+            border-color: #27ae60;
+        }
+        
+        .module-card.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #27ae60;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .module-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .module-card.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+        }
+        
+        .module-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .module-number {
+            font-family: 'Cinzel', serif;
+            color: #8b1538;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .module-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: #1a2332;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .module-meta {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .module-meta strong {
+            color: #8b1538;
+        }
+        
+        .game-screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .game-screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .game-header {
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .game-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.95em;
+        }
+        
+        .cultural-note {
+            background: linear-gradient(135deg, #d4af37 0%, #f5c842 100%);
+            color: #1a2332;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #8b1538;
+        }
+        
+        .cultural-note h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .scenario-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .scenario-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: #1a2332;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .scenario-text {
+            line-height: 1.8;
+            font-size: 1.05em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .dialogue-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #8b1538;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .option {
+            padding: 18px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            text-align: left;
+        }
+        
+        .option:hover {
+            border-color: #d4af37;
+            transform: translateX(5px);
+            background: #fffef8;
+        }
+        
+        .option.selected {
+            border-color: #3498db;
+            background: #e8f4f8;
+        }
+        
+        .option.correct {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+        
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: #fde8e8;
+        }
+        
+        .option .formality-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .formality-high {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .formality-medium {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .formality-low {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #d5f4e6;
+            color: #27ae60;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .feedback.incorrect {
+            background: #fde8e8;
+            color: #e74c3c;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .grammar-exercise {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .exercise-question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1a2332;
+        }
+        
+        .grammar-input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            width: 150px;
+            text-align: center;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+            font-family: 'Lato', sans-serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #f5c842 100%);
+            color: #1a2332;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #8b1538 0%, #a02040 100%);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 21, 56, 0.4);
+        }
+        
+        .btn-back {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .completion-section {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 25px;
+            display: none;
+        }
+        
+        .completion-section.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .completion-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+        
+        .completion-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .badges-earned {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 100px;
+        }
+        
+        .badge-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+        
+        .badge-name {
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .score-display {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        
+        .settings-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ornament-top"></div>
+        
+        <!-- Main Menu -->
+        <div id="mainMenu">
+            <header>
+                <h1>🎩 THE GENTLEMAN'S ACADEMY</h1>
+                <p class="subtitle">"Manners Maketh Man"</p>
+                <p class="est-date">EST. 1840 - LONDON, ENGLAND</p>
+            </header>
+            
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="rank-badge">
+                        <span id="rankIcon">🎓</span>
+                        <span id="rankTitle">Apprentice</span>
+                    </div>
+                    <div class="etiquette-score">
+                        Etiquette Score: <span id="totalScore">0</span>/700
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedModules">0</div>
+                        <div class="stat-label">Modules Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="badgesEarned">0</div>
+                        <div class="stat-label">Badges Earned</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="grammarAccuracy">0%</div>
+                        <div class="stat-label">Grammar Accuracy</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <h2 class="section-title">Select Your Module</h2>
+                
+                <div class="modules-grid" id="modulesGrid">
+                    <div class="module-card" data-module="1">
+                        <div class="module-icon">🤝</div>
+                        <div class="module-number">MODULE I</div>
+                        <div class="module-title">The Art of Introductions</div>
+                        <div class="module-meta"><strong>Grammar:</strong> Present Simple, There is/are</div>
+                        <div class="module-meta"><strong>Topic:</strong> Formal greetings & introductions</div>
+                    </div>
+                    
+                    <div class="module-card" data-module="2">
+                        <div class="module-icon">🕰️</div>
+                        <div class="module-number">MODULE II</div>
+                        <div class="module-title">A Day in Victorian London</div>
+                        <div class="module-meta"><strong>Grammar:</strong> Present Simple, Time expressions</div>
+                        <div class="module-meta"><strong>Topic:</strong> Daily routines & schedules</div>
+                    </div>
+                    
+                    <div class="module-card" data-module="3">
+                        <div class="module-icon">☕</div>
+                        <div class="module-number">MODULE III</div>
+                        <div class="module-title">The Tea Ceremony</div>
+                        <div class="module-meta"><strong>Grammar:</strong> Frequency adverbs, Instructions</div>
+                        <div class="module-meta"><strong>Topic:</strong> British tea etiquette</div>
+                    </div>
+                    
+                    <div class="module-card" data-module="4">
+                        <div class="module-icon">🍽️</div>
+                        <div class="module-number">MODULE IV</div>
+                        <div class="module-title">The Dinner Party</div>
+                        <div class="module-meta"><strong>Grammar:</strong> Past Simple, There was/were</div>
+                        <div class="module-meta"><strong>Topic:</strong> Formal dining events</div>
+                    </div>
+                    
+                    <div class="module-card" data-module="5">
+                        <div class="module-icon">🙏</div>
+                        <div class="module-number">MODULE V</div>
+                        <div class="module-title">Polite Requests & Apologies</div>
+                        <div class="module-meta"><strong>Grammar:</strong> Present Simple questions, Past Simple</div>
+                        <div class="module-meta"><strong>Topic:</strong> Courtesy phrases</div>
+                    </div>
+                    
+                    <div class="module-card" data-module="6">
+                        <div class="module-icon">📜</div>
+                        <div class="module-number">MODULE VI</div>
+                        <div class="module-title">Then & Now: British Traditions</div>
+                        <div class="module-meta"><strong>Grammar:</strong> Past Simple vs Present Simple</div>
+                        <div class="module-meta"><strong>Topic:</strong> Historical comparison</div>
+                    </div>
+                    
+                    <div class="module-card" data-module="7">
+                        <div class="module-icon">💃</div>
+                        <div class="module-number">MODULE VII</div>
+                        <div class="module-title">The Grand Ball</div>
+                        <div class="module-meta"><strong>Grammar:</strong> All grammar topics</div>
+                        <div class="module-meta"><strong>Topic:</strong> Complex social scenario</div>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 15px;">⚙️ Settings</h3>
+                    <button class="btn btn-secondary" id="resetBtn">🔄 Reset All Progress</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-screen">
+            <div class="main-content">
+                <div class="game-header">
+                    <h2 class="game-title" id="moduleTitle"></h2>
+                    <div class="game-meta">
+                        <div><strong>Score:</strong> <span id="currentScore">0</span>/100</div>
+                    </div>
+                </div>
+                
+                <div class="cultural-note" id="culturalNote">
+                    <h3>📖 Cultural Note</h3>
+                    <p id="culturalText"></p>
+                </div>
+                
+                <div class="scenario-section" id="scenarioSection">
+                    <h3 class="scenario-title" id="scenarioTitle"></h3>
+                    <div class="scenario-text" id="scenarioText"></div>
+                    <div id="dialogueContainer"></div>
+                    <div class="options-container" id="optionsContainer"></div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+                
+                <div class="scenario-section" id="grammarSection">
+                    <h3 class="scenario-title">📚 Grammar Practice</h3>
+                    <div id="grammarContainer"></div>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-primary" id="checkBtn">✓ Check Answers</button>
+                    <button class="btn btn-back" id="backBtn">← Back to Academy</button>
+                </div>
+                
+                <div class="completion-section" id="completionSection">
+                    <div class="completion-title">🎉 Module Completed!</div>
+                    <div class="completion-text" id="completionText"></div>
+                    <div class="score-display">
+                        <div>Your Score</div>
+                        <div class="score-number" id="finalScore">0</div>
+                        <div>/100</div>
+                    </div>
+                    <div class="badges-earned" id="badgesContainer"></div>
+                    <div class="buttons-container">
+                        <button class="btn btn-primary" id="shareBtn">📱 Share Achievement</button>
+                        <button class="btn btn-secondary" id="nextBtn">→ Next Module</button>
+                        <button class="btn btn-back" id="backBtn2">← Back to Academy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const academyData = {
+            state: {
+                currentModule: null,
+                score: 0,
+                totalScore: 0,
+                completedModules: [],
+                badges: [],
+                answers: {},
+                correctAnswers: 0,
+                totalQuestions: 0
+            },
+            modules: {
+                1: {
+                    title: "MODULE I: The Art of Introductions",
+                    cultural: "In British culture, first impressions are very important. A gentleman always introduces himself properly and uses formal language in new situations.",
+                    scenarioTitle: "Scenario: Arriving at a Formal Tea Party",
+                    scenarioText: "You arrive at Lord Ashford's residence for afternoon tea. There is an elegant drawing room with beautiful furniture. There are five people in the room. A gentleman near the window and two ladies near the fireplace are having a conversation.",
+                    question: "How do you respond?",
+                    options: [
+                        { text: "Good afternoon, Lord Ashford. Thank you for inviting me. It's a pleasure to be here.", formality: "high", correct: true },
+                        { text: "Hi! Thanks for the invite!", formality: "low", correct: false },
+                        { text: "Hello. Nice place you got here.", formality: "medium", correct: false }
+                    ],
+                    dialogue: {
+                        speaker: "HOST (Lord Ashford)",
+                        text: '"Good afternoon! Welcome to our gathering. Please, do come in."'
+                    },
+                    grammar: [
+                        {
+                            question: "Complete the sentence with the correct form:",
+                            text: "There _____ five people in the room.",
+                            options: ["is", "are", "was"],
+                            correct: 1
+                        },
+                        {
+                            question: "Complete: A gentleman always _____ politely. (to speak)",
+                            text: "",
+                            type: "fill",
+                            correct: "speaks"
+                        }
+                    ],
+                    completion: "Well done! You have learned the art of formal introductions. Remember: A gentleman always uses proper greetings and shows respect in formal situations.",
+                    badges: ["First Steps", "Polite Introduction"]
+                },
+                2: {
+                    title: "MODULE II: A Day in Victorian London",
+                    cultural: "In Victorian times, gentlemen followed strict daily routines. Punctuality was extremely important - being late was considered very rude.",
+                    scenarioTitle: "A Gentleman's Daily Schedule",
+                    scenarioText: "A typical Victorian gentleman's day is very organized. Mr. Wellington wakes up at 6:00 AM every morning. He has breakfast at 7:30 AM. He always reads the newspaper during breakfast. He goes to his club at 10:00 AM. He usually meets friends there. Lunch is at 1:00 PM. Afternoon tea is at 4:00 PM. Dinner is always at 7:00 PM.",
+                    question: "What time does a gentleman have breakfast?",
+                    options: [
+                        { text: "At 6:00 AM", formality: "high", correct: false },
+                        { text: "At 7:30 AM", formality: "high", correct: true },
+                        { text: "At 10:00 AM", formality: "high", correct: false }
+                    ],
+                    grammar: [
+                        {
+                            question: "Complete: A gentleman _____ always punctual. (to be)",
+                            text: "",
+                            type: "fill",
+                            correct: "is"
+                        },
+                        {
+                            question: "When is afternoon tea?",
+                            text: "Choose the correct time:",
+                            options: ["At 1:00 PM", "At 4:00 PM", "At 7:00 PM"],
+                            correct: 1
+                        }
+                    ],
+                    completion: "Excellent! You understand the importance of routine and punctuality. A gentleman is always organized and respects time.",
+                    badges: ["Punctual", "Organized"]
+                },
+                3: {
+                    title: "MODULE III: The Tea Ceremony",
+                    grammar: "Frequency adverbs, Instructions",
+                    cultural: "Tea is central to British culture. The proper way to serve and drink tea shows refinement and good breeding. Tea etiquette has specific rules that must be followed.",
+                    scenarioTitle: "Proper Tea Etiquette",
+                    scenarioText: "A gentleman always knows how to serve tea properly. First, he heats the teapot. Then, he adds tea leaves. He pours hot water carefully. He never fills the cup completely - only three-quarters full. A gentleman usually adds milk after pouring tea. He never slurps! He always holds the cup correctly - with thumb and index finger through the handle.",
+                    question: "How does a gentleman hold a teacup?",
+                    options: [
+                        { text: "With thumb and index finger through the handle", formality: "high", correct: true },
+                        { text: "With his whole hand around the cup", formality: "low", correct: false },
+                        { text: "With one finger pointing out", formality: "medium", correct: false }
+                    ],
+                    grammar: [
+                        {
+                            question: "Complete with the correct frequency adverb:",
+                            text: "A gentleman _____ slurps his tea. (never/always/usually)",
+                            options: ["never", "always", "usually"],
+                            correct: 0
+                        },
+                        {
+                            question: "A gentleman _____ adds milk after tea. (to add)",
+                            text: "Choose the frequency adverb:",
+                            options: ["always", "usually", "sometimes", "never"],
+                            correct: 1
+                        }
+                    ],
+                    completion: "Splendid! You have mastered tea etiquette. Remember: A gentleman never makes noise when drinking and always handles the cup with grace.",
+                    badges: ["Tea Master", "Refined Taste"]
+                },
+                4: {
+                    title: "MODULE IV: The Dinner Party",
+                    grammar: "Past Simple, There was/were",
+                    cultural: "Formal dinners were major social events in Victorian society. Guests were expected to follow strict etiquette rules, from arrival time to table manners.",
+                    scenarioTitle: "Last Night's Formal Dinner",
+                    scenarioText: "Last Saturday, there was a formal dinner at Lord Wellington's mansion. There were twelve guests at the table. Everyone was very elegant. The ladies wore beautiful evening gowns. The gentlemen wore black suits with bow ties. The dinner started at 7:00 PM sharp. There was a six-course meal. Mr. Thompson didn't know which fork to use! Lady Margaret helped him quietly. After dinner, there was music and dancing in the ballroom. It was a wonderful evening.",
+                    question: "How many guests were there at the dinner?",
+                    options: [
+                        { text: "Ten guests", formality: "high", correct: false },
+                        { text: "Twelve guests", formality: "high", correct: true },
+                        { text: "Fifteen guests", formality: "high", correct: false }
+                    ],
+                    grammar: [
+                        {
+                            question: "Complete: There _____ a formal dinner last Saturday.",
+                            text: "Choose the correct form:",
+                            options: ["is", "was", "were"],
+                            correct: 1
+                        },
+                        {
+                            question: "Change to Past Simple: 'The dinner starts at 7:00 PM'",
+                            text: "The dinner _____ at 7:00 PM.",
+                            type: "fill",
+                            correct: "started"
+                        }
+                    ],
+                    completion: "Magnificent! You understand formal dinner etiquette and can describe past events properly. A gentleman always remembers and recounts events with accuracy.",
+                    badges: ["Dining Expert", "Social Grace"]
+                },
+                5: {
+                    title: "MODULE V: Polite Requests & Apologies",
+                    grammar: "Present Simple questions, Polite phrases",
+                    cultural: "Politeness is the cornerstone of being a gentleman. The way you ask for things and apologize shows your character and upbringing.",
+                    scenarioTitle: "Making Polite Requests",
+                    scenarioText: "A gentleman always makes requests politely. He never demands or commands. At a restaurant, he says 'Could I have the menu, please?' not 'Give me the menu.' When he's late, he always apologizes: 'I'm terribly sorry I'm late.' When he needs to pass by someone, he says 'Excuse me, please' or 'Pardon me.' A gentleman always says 'please' when asking and 'thank you' after receiving.",
+                    question: "You need to ask someone to pass the salt. What do you say?",
+                    options: [
+                        { text: "Could you please pass the salt? Thank you.", formality: "high", correct: true },
+                        { text: "Pass the salt.", formality: "low", correct: false },
+                        { text: "Give me the salt, please.", formality: "medium", correct: false }
+                    ],
+                    grammar: [
+                        {
+                            question: "A gentleman always _____ 'please' when asking for something.",
+                            text: "Choose the verb:",
+                            options: ["say", "says", "said"],
+                            correct: 1
+                        },
+                        {
+                            question: "You arrive 15 minutes late. Complete your apology:",
+                            text: "I'm terribly _____ I'm late.",
+                            type: "fill",
+                            correct: "sorry"
+                        }
+                    ],
+                    completion: "Outstanding! You have learned the art of polite communication. A gentleman's words are always courteous and considerate.",
+                    badges: ["Courteous", "Well-Spoken"]
+                },
+                6: {
+                    title: "MODULE VI: Then & Now - British Traditions",
+                    grammar: "Past Simple vs Present Simple",
+                    cultural: "While times have changed, many British traditions remain. Understanding the past helps us appreciate modern British culture and etiquette.",
+                    scenarioTitle: "Victorian Era vs Today",
+                    scenarioText: "In 1850, there was no electricity in homes. Gentlemen always wore top hats when they went outside. Ladies wore long dresses every day. People were very formal with each other. There were strict rules about everything. Now, in the 21st century, there is electricity everywhere. Gentlemen usually wear suits but not top hats. People are more casual in daily life. However, some traditions continue: British people still drink a lot of tea. They still value politeness. They still say 'please' and 'thank you' regularly.",
+                    question: "What tradition continues from Victorian times to today?",
+                    options: [
+                        { text: "Wearing top hats every day", formality: "high", correct: false },
+                        { text: "Drinking tea and being polite", formality: "high", correct: true },
+                        { text: "Having no electricity", formality: "high", correct: false }
+                    ],
+                    grammar: [
+                        {
+                            question: "Change to Past Simple: 'There is electricity everywhere'",
+                            text: "In 1850, there _____ no electricity.",
+                            type: "fill",
+                            correct: "was"
+                        },
+                        {
+                            question: "Complete with the correct verb: Now, gentlemen _____ suits (not top hats). (to wear)",
+                            text: "Choose the correct form:",
+                            options: ["wear", "wears", "wore"],
+                            correct: 0
+                        }
+                    ],
+                    completion: "Brilliant! You can compare past and present and understand how traditions evolve. A gentleman appreciates history while living in the present.",
+                    badges: ["Historian", "Traditionalist"]
+                },
+                7: {
+                    title: "MODULE VII: The Grand Ball",
+                    grammar: "All grammar topics",
+                    cultural: "The Grand Ball represents the pinnacle of social events. It requires knowledge of all etiquette rules, from arrival to departure.",
+                    scenarioTitle: "Your Invitation to the Grand Ball",
+                    scenarioText: "You receive an elegant invitation: 'Lord and Lady Pemberton request the pleasure of your company at a Grand Ball on Saturday, 15th March, at 7:00 PM. Formal dress required.' You arrive at exactly 7:00 PM - never early, never late. There are fifty guests in the magnificent ballroom. There is an orchestra playing classical music. Ladies wear evening gowns. Gentlemen wear tailcoats. You greet Lord Pemberton: 'Good evening, Lord Pemberton. Thank you for the invitation.'",
+                    question: "When do you arrive at a formal ball that starts at 7:00 PM?",
+                    options: [
+                        { text: "At 6:45 PM (15 minutes early)", formality: "medium", correct: false },
+                        { text: "At exactly 7:00 PM (on time)", formality: "high", correct: true },
+                        { text: "At 7:15 PM (fashionably late)", formality: "low", correct: false }
+                    ],
+                    grammar: [
+                        {
+                            question: "There _____ fifty guests in the ballroom. (Present)",
+                            text: "Choose:",
+                            options: ["is", "are", "was"],
+                            correct: 1
+                        },
+                        {
+                            question: "You _____ an invitation last week. (Past) (to receive)",
+                            text: "",
+                            type: "fill",
+                            correct: "received"
+                        },
+                        {
+                            question: "A gentleman always _____ formal clothes to a ball.",
+                            text: "Choose:",
+                            options: ["wear", "wears", "wore"],
+                            correct: 1
+                        }
+                    ],
+                    completion: "Extraordinary! You have completed your education at The Gentleman's Academy. You are now a Distinguished Gentleman, well-versed in all matters of British etiquette and refinement.",
+                    badges: ["Ball Master", "Distinguished Gentleman", "Academy Graduate"]
+                }
+            }
+        };
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            updateDashboard();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    if (!this.classList.contains('locked')) {
+                        const moduleNum = parseInt(this.dataset.module);
+                        startModule(moduleNum);
+                    }
+                });
+            });
+
+            document.getElementById('resetBtn').addEventListener('click', resetProgress);
+            document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+            document.getElementById('backBtn').addEventListener('click', backToAcademy);
+            document.getElementById('backBtn2').addEventListener('click', backToAcademy);
+            document.getElementById('shareBtn').addEventListener('click', shareAchievement);
+            document.getElementById('nextBtn').addEventListener('click', nextModule);
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('gentlemanProgress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                academyData.state.totalScore = data.totalScore || 0;
+                academyData.state.completedModules = data.completedModules || [];
+                academyData.state.badges = data.badges || [];
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('gentlemanProgress', JSON.stringify({
+                totalScore: academyData.state.totalScore,
+                completedModules: academyData.state.completedModules,
+                badges: academyData.state.badges
+            }));
+        }
+
+        function updateDashboard() {
+            document.getElementById('totalScore').textContent = academyData.state.totalScore;
+            document.getElementById('completedModules').textContent = academyData.state.completedModules.length;
+            document.getElementById('badgesEarned').textContent = academyData.state.badges.length;
+            
+            const accuracy = academyData.state.totalScore > 0 ? 
+                Math.round((academyData.state.totalScore / (academyData.state.completedModules.length * 100)) * 100) : 0;
+            document.getElementById('grammarAccuracy').textContent = accuracy + '%';
+            
+            // Update rank
+            let rank = '🎓';
+            let rankTitle = 'Apprentice';
+            const score = academyData.state.totalScore;
+            
+            if (score >= 600) {
+                rank = '🏆';
+                rankTitle = 'Distinguished Gentleman';
+            } else if (score >= 400) {
+                rank = '👔';
+                rankTitle = 'Gentleman';
+            } else if (score >= 200) {
+                rank = '🎩';
+                rankTitle = 'Esquire';
+            }
+            
+            document.getElementById('rankIcon').textContent = rank;
+            document.getElementById('rankTitle').textContent = rankTitle;
+            
+            // Update completed modules
+            document.querySelectorAll('.module-card').forEach((card, index) => {
+                const moduleNum = parseInt(card.dataset.module);
+                if (academyData.state.completedModules.includes(moduleNum)) {
+                    card.classList.add('completed');
+                }
+            });
+        }
+
+        function startModule(moduleNum) {
+            academyData.state.currentModule = moduleNum;
+            academyData.state.score = 0;
+            academyData.state.answers = {};
+            academyData.state.correctAnswers = 0;
+            academyData.state.totalQuestions = 0;
+            
+            const module = academyData.modules[moduleNum];
+            
+            document.getElementById('moduleTitle').textContent = module.title;
+            document.getElementById('currentScore').textContent = '0';
+            document.getElementById('culturalText').textContent = module.cultural;
+            document.getElementById('scenarioTitle').innerHTML = module.scenarioTitle;
+            document.getElementById('scenarioText').textContent = module.scenarioText;
+            
+            // Build dialogue
+            if (module.dialogue) {
+                document.getElementById('dialogueContainer').innerHTML = `
+                    <div class="dialogue-box">
+                        <strong>${module.dialogue.speaker}:</strong> ${module.dialogue.text}
+                    </div>
+                    <p style="margin-top: 15px; font-weight: bold;">${module.question}</p>
+                `;
+            } else {
+                document.getElementById('dialogueContainer').innerHTML = `
+                    <p style="margin-top: 15px; font-weight: bold;">${module.question}</p>
+                `;
+            }
+            
+            // Build options
+            let optionsHTML = '';
+            module.options.forEach((opt, index) => {
+                const formalityClass = `formality-${opt.formality}`;
+                const formalityLabel = opt.formality === 'high' ? 'Proper' : opt.formality === 'medium' ? 'Acceptable' : 'Too Casual';
+                optionsHTML += `
+                    <div class="option" data-index="${index}" data-correct="${opt.correct}">
+                        ${opt.text}
+                        <span class="formality-badge ${formalityClass}">${formalityLabel}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('optionsContainer').innerHTML = optionsHTML;
+            
+            // Add click listeners to options
+            document.querySelectorAll('#optionsContainer .option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    document.querySelectorAll('#optionsContainer .option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    academyData.state.answers.scenario = parseInt(this.dataset.index);
+                });
+            });
+            
+            // Build grammar exercises
+            let grammarHTML = '';
+            module.grammar.forEach((ex, index) => {
+                grammarHTML += `
+                    <div class="grammar-exercise" data-exercise="${index}">
+                        <div class="exercise-question">${ex.question}</div>
+                        <p style="margin-bottom: 15px;">${ex.text}</p>
+                `;
+                
+                if (ex.type === 'fill') {
+                    grammarHTML += `
+                        <input type="text" class="grammar-input" data-exercise="${index}" placeholder="Type answer...">
+                    `;
+                } else {
+                    ex.options.forEach((option, optIndex) => {
+                        grammarHTML += `
+                            <div class="option" data-exercise="${index}" data-option="${optIndex}">
+                                ${option}
+                            </div>
+                        `;
+                    });
+                }
+                
+                grammarHTML += `</div>`;
+            });
+            document.getElementById('grammarContainer').innerHTML = grammarHTML;
+            
+            // Add listeners for grammar options
+            document.querySelectorAll('#grammarContainer .option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    const exNum = this.dataset.exercise;
+                    document.querySelectorAll(`[data-exercise="${exNum}"].option`).forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    if (!academyData.state.answers.grammar) academyData.state.answers.grammar = {};
+                    academyData.state.answers.grammar[exNum] = parseInt(this.dataset.option);
+                });
+            });
+            
+            academyData.state.totalQuestions = 1 + module.grammar.length;
+            
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('gameScreen').classList.add('active');
+            document.getElementById('completionSection').classList.remove('show');
+        }
+
+        function checkAnswers() {
+            const module = academyData.modules[academyData.state.currentModule];
+            let score = 0;
+            let correct = 0;
+            
+            // Check scenario answer
+            const scenarioAnswer = academyData.state.answers.scenario;
+            const scenarioOptions = document.querySelectorAll('#optionsContainer .option');
+            
+            if (scenarioAnswer !== undefined) {
+                const selected = scenarioOptions[scenarioAnswer];
+                if (selected.dataset.correct === 'true') {
+                    selected.classList.add('correct');
+                    score += 40;
+                    correct++;
+                    document.getElementById('feedback').textContent = '✓ Excellent! That is the proper response for a gentleman.';
+                    document.getElementById('feedback').className = 'feedback correct show';
+                } else {
+                    selected.classList.add('incorrect');
+                    scenarioOptions.forEach(opt => {
+                        if (opt.dataset.correct === 'true') opt.classList.add('correct');
+                    });
+                    document.getElementById('feedback').textContent = '✗ Not quite right. A gentleman always uses formal language in new situations.';
+                    document.getElementById('feedback').className = 'feedback incorrect show';
+                }
+            }
+            
+            // Check grammar answers
+            module.grammar.forEach((ex, index) => {
+                if (ex.type === 'fill') {
+                    const input = document.querySelector(`input[data-exercise="${index}"]`);
+                    if (input) {
+                        const userAnswer = input.value.trim().toLowerCase();
+                        const correctAnswer = ex.correct.toLowerCase();
+                        if (userAnswer === correctAnswer) {
+                            input.style.borderColor = '#27ae60';
+                            score += 30;
+                            correct++;
+                        } else {
+                            input.style.borderColor = '#e74c3c';
+                            input.value = ex.correct;
+                        }
+                    }
+                } else {
+                    const userAnswer = academyData.state.answers.grammar?.[index];
+                    if (userAnswer !== undefined) {
+                        const options = document.querySelectorAll(`[data-exercise="${index}"].option`);
+                        const selected = options[userAnswer];
+                        if (userAnswer === ex.correct) {
+                            selected.classList.add('correct');
+                            score += 30;
+                            correct++;
+                        } else {
+                            selected.classList.add('incorrect');
+                            options[ex.correct].classList.add('correct');
+                        }
+                    }
+                }
+            });
+            
+            academyData.state.score = score;
+            academyData.state.correctAnswers = correct;
+            document.getElementById('currentScore').textContent = score;
+            
+            if (correct === academyData.state.totalQuestions) {
+                setTimeout(() => showCompletion(), 1500);
+            }
+        }
+
+        function showCompletion() {
+            const module = academyData.modules[academyData.state.currentModule];
+            
+            document.getElementById('completionText').textContent = module.completion;
+            document.getElementById('finalScore').textContent = academyData.state.score;
+            
+            // Show badges
+            let badgesHTML = '';
+            module.badges.forEach(badge => {
+                const icon = badge.split(' ')[0];
+                const name = badge.substring(badge.indexOf(' ') + 1);
+                badgesHTML += `
+                    <div class="badge">
+                        <div class="badge-icon">${icon}</div>
+                        <div class="badge-name">${name}</div>
+                    </div>
+                `;
+                if (!academyData.state.badges.includes(badge)) {
+                    academyData.state.badges.push(badge);
+                }
+            });
+            document.getElementById('badgesContainer').innerHTML = badgesHTML;
+            
+            // Update progress
+            if (!academyData.state.completedModules.includes(academyData.state.currentModule)) {
+                academyData.state.completedModules.push(academyData.state.currentModule);
+            }
+            academyData.state.totalScore += academyData.state.score;
+            
+            saveProgress();
+            document.getElementById('completionSection').classList.add('show');
+        }
+
+        function shareAchievement() {
+            const module = academyData.modules[academyData.state.currentModule];
+            const title = module.title.replace(/🎩|🤝|🕰️|🫖|🍽️|🙏|📜|💃|MODULE \w+:\s*/g, '').trim();
+            
+            const text = `🎩 I completed "${title}" at The Gentleman's Academy!
+
+Score: ${academyData.state.score}/100
+Total Etiquette Score: ${academyData.state.totalScore}
+Badges Earned: ${academyData.state.badges.length}
+
+"Manners Maketh Man" 
+Join The Gentleman's Academy and learn British etiquette!`;
+            
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        function nextModule() {
+            const nextNum = academyData.state.currentModule + 1;
+            if (nextNum <= 7) {
+                startModule(nextNum);
+            } else {
+                backToAcademy();
+            }
+        }
+
+        function backToAcademy() {
+            document.getElementById('mainMenu').style.display = 'block';
+            document.getElementById('gameScreen').classList.remove('active');
+            updateDashboard();
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all your progress at The Gentleman\'s Academy?')) {
+                academyData.state.totalScore = 0;
+                academyData.state.completedModules = [];
+                academyData.state.badges = [];
+                localStorage.removeItem('gentlemanProgress');
+                updateDashboard();
+                document.querySelectorAll('.module-card').forEach(card => {
+                    card.classList.remove('completed');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
